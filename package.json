@@ -1,0 +1,10 @@
+{
+  "name": "delta-diff",
+  "version": "1.2.0",
+  "description": "A small, dependency-free text diff engine (LCS) with a code-review UI",
+  "main": "src/index.js",
+  "bin": { "delta": "bin/delta.js" },
+  "scripts": { "test": "node test/run.js" },
+  "keywords": ["diff", "lcs", "text", "code-review"],
+  "license": "MIT"
+}
