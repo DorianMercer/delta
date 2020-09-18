@@ -1,0 +1,12 @@
+'use strict';
+const assert = require('assert');
+const { lineDiff } = require('../src/diff');
+const { hunks } = require('../src/hunks');
+const a = Array.from({ length: 20 }, (_, i) => 'line ' + i).join('\n');
+const bLines = a.split('\n');
+bLines[2] = 'CHANGED 2';
+bLines[15] = 'CHANGED 15';
+const hs = hunks(lineDiff(a, bLines.join('\n')), 3);
+assert.strictEqual(hs.length, 2, 'two far-apart changes -> two hunks');
+assert.ok(hs[0].ops.length <= 8, 'hunk is change + context, not the whole file');
+console.log('  hunks ok');
