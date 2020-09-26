@@ -1,0 +1,13 @@
+'use strict';
+const assert = require('assert');
+const { stats, similarity, unified } = require('../src/format');
+const { lineDiff } = require('../src/diff');
+const ops = lineDiff('a\nb\nc\nd', 'a\nB\nc\nd');
+const s = stats(ops);
+assert.strictEqual(s.added, 1);
+assert.strictEqual(s.removed, 1);
+assert.strictEqual(s.same, 3);
+assert.ok(similarity(ops) > 0.7 && similarity(ops) < 1, 'mostly similar');
+const u = unified('a\nb\nc', 'a\nx\nc', 1);
+assert.ok(u.indexOf('@@') === 0 && u.indexOf('-b') >= 0 && u.indexOf('+x') >= 0, 'unified diff has a hunk header and +/-');
+console.log('  format ok');
